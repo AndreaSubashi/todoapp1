@@ -1,0 +1,45 @@
+### GET /
+GET http://localhost:5000
+
+### Resister user POST /AUTH/Register
+POST  http://localhost:5000/auth/register
+Content-Type: application/json
+
+{
+    "username": "andrea@gmail.com",
+    "password": "1231231239"
+}
+
+### POST AUTH/Login
+POST  http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+    "username": "andrea@gmail.com",
+    "password": "1231231239"
+}
+
+### Fetch all todos GET at /TODOS
+GET  http://localhost:5000/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzU1NDUyMzc1LCJleHAiOjE3NTU1Mzg3NzV9.Zh9KIb3Bu4geGEM8WNbp_xz0SoKQeSqZB8aFL0ftYq4
+### Create TODO using POST
+POST http://localhost:5000/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzU1NDUyMzc1LCJleHAiOjE3NTU1Mzg3NzV9.Zh9KIb3Bu4geGEM8WNbp_xz0SoKQeSqZB8aFL0ftYq4
+Content-Type: application/json
+
+{
+    "task": "goon"
+}
+
+### Update a todo using PUT using :ID
+PUT http://localhost:5000/todos/2 
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzU1NDUyMzc1LCJleHAiOjE3NTU1Mzg3NzV9.Zh9KIb3Bu4geGEM8WNbp_xz0SoKQeSqZB8aFL0ftYq4
+Content-Type: application/json
+
+{
+    "completed": 1
+}
+
+### Delete a todo using DELETE using :ID This is perma delete which is usually not recommended, soft deleting is what is usually done from the db level
+DELETE http://localhost:5000/todos/2 
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzU1NDUxODM1LCJleHAiOjE3NTU1MzgyMzV9.IHMlrZejCtUOb0Au_eNY0zHt8wi2IJhbYxIZhRqn09M
